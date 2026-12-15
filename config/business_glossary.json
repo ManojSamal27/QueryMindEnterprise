@@ -1,0 +1,124 @@
+
+{
+    "identities": {
+        "description": "Employee and user identity information",
+        "keywords": [
+            "employee",
+            "employees",
+            "user",
+            "users",
+            "identity",
+            "identities",
+            "person",
+            "department",
+            "inactive employee",
+            "job title"
+        ]
+    },
+    "applications": {
+        "description": "Enterprise applications and connected systems",
+        "keywords": [
+            "application",
+            "applications",
+            "system",
+            "systems",
+            "sap",
+            "salesforce",
+            "active directory",
+            "workday",
+            "application owner"
+        ]
+    },
+    "application_accounts": {
+        "description": "User accounts in enterprise applications",
+        "keywords": [
+            "account",
+            "accounts",
+            "application account",
+            "disabled account",
+            "active account",
+            "account status",
+            "login"
+        ]
+    },
+    "roles": {
+        "description": "Business and technical roles",
+        "keywords": [
+            "role",
+            "roles",
+            "business role",
+            "administrator role",
+            "role risk",
+            "technical role"
+        ]
+    },
+    "identity_roles": {
+        "description": "Roles assigned to individual identities",
+        "keywords": [
+            "assigned role",
+            "role assignment",
+            "employee roles",
+            "user roles",
+            "role based access"
+        ]
+    },
+    "entitlements": {
+        "description": "Application permissions and access privileges",
+        "keywords": [
+            "entitlement",
+            "entitlements",
+            "permission",
+            "permissions",
+            "privilege",
+            "privileges",
+            "privileged access",
+            "critical access",
+            "high risk access"
+        ]
+    },
+    "role_entitlements": {
+        "description": "Entitlements associated with roles",
+        "keywords": [
+            "role permissions",
+            "role entitlements",
+            "inherited access",
+            "role based access",
+            "effective access"
+        ]
+    },
+    "identity_entitlements": {
+        "description": "Entitlements directly assigned to identities",
+        "keywords": [
+            "direct access",
+            "direct entitlement",
+            "assigned permission",
+            "user permissions",
+            "effective access"
+        ]
+    },
+    "access_requests": {
+        "description": "Requests submitted by users for application access",
+        "keywords": [
+            "request",
+            "requests",
+            "access request",
+            "pending request",
+            "approved request",
+            "rejected request",
+            "request status",
+            "access request history"
+        ]
+    },
+    "approvals": {
+        "description": "Approval decisions associated with access requests",
+        "keywords": [
+            "approval",
+            "approvals",
+            "approver",
+            "pending approval",
+            "manager approval",
+            "approval status",
+            "approval history"
+        ]
+    }
+}

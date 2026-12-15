@@ -1,0 +1,428 @@
+{
+    "schema": "iam",
+    "tables": {
+        "access_requests": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "identity_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "entitlement_id",
+                    "data_type": "bigint",
+                    "nullable": true
+                },
+                {
+                    "column": "request_reason",
+                    "data_type": "text",
+                    "nullable": true
+                },
+                {
+                    "column": "request_status",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "requested_at",
+                    "data_type": "timestamp with time zone",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "application_accounts": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "identity_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "application_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "account_name",
+                    "data_type": "character varying",
+                    "nullable": false
+                },
+                {
+                    "column": "account_status",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "created_at",
+                    "data_type": "timestamp with time zone",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "applications": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "application_name",
+                    "data_type": "character varying",
+                    "nullable": false
+                },
+                {
+                    "column": "application_type",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "criticality",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "owner",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "status",
+                    "data_type": "character varying",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "approvals": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "request_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "approver_identity_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "approval_status",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "comments",
+                    "data_type": "text",
+                    "nullable": true
+                },
+                {
+                    "column": "approved_at",
+                    "data_type": "timestamp with time zone",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "entitlements": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "application_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "entitlement_name",
+                    "data_type": "character varying",
+                    "nullable": false
+                },
+                {
+                    "column": "description",
+                    "data_type": "text",
+                    "nullable": true
+                },
+                {
+                    "column": "risk_level",
+                    "data_type": "character varying",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "identities": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "employee_id",
+                    "data_type": "character varying",
+                    "nullable": false
+                },
+                {
+                    "column": "name",
+                    "data_type": "character varying",
+                    "nullable": false
+                },
+                {
+                    "column": "email",
+                    "data_type": "character varying",
+                    "nullable": false
+                },
+                {
+                    "column": "department",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "job_title",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "status",
+                    "data_type": "character varying",
+                    "nullable": true
+                },
+                {
+                    "column": "created_at",
+                    "data_type": "timestamp with time zone",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "identity_entitlements": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "identity_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "entitlement_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "assigned_at",
+                    "data_type": "timestamp with time zone",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "identity_roles": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "identity_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "role_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "assigned_at",
+                    "data_type": "timestamp with time zone",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "role_entitlements": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "role_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "entitlement_id",
+                    "data_type": "bigint",
+                    "nullable": false
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        },
+        "roles": {
+            "columns": [
+                {
+                    "column": "id",
+                    "data_type": "bigint",
+                    "nullable": false
+                },
+                {
+                    "column": "role_name",
+                    "data_type": "character varying",
+                    "nullable": false
+                },
+                {
+                    "column": "description",
+                    "data_type": "text",
+                    "nullable": true
+                },
+                {
+                    "column": "risk_level",
+                    "data_type": "character varying",
+                    "nullable": true
+                }
+            ],
+            "primary_keys": [
+                "id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "source_table": "access_requests",
+            "source_column": "entitlement_id",
+            "target_schema": "iam",
+            "target_table": "entitlements",
+            "target_column": "id"
+        },
+        {
+            "source_table": "access_requests",
+            "source_column": "identity_id",
+            "target_schema": "iam",
+            "target_table": "identities",
+            "target_column": "id"
+        },
+        {
+            "source_table": "application_accounts",
+            "source_column": "application_id",
+            "target_schema": "iam",
+            "target_table": "applications",
+            "target_column": "id"
+        },
+        {
+            "source_table": "application_accounts",
+            "source_column": "identity_id",
+            "target_schema": "iam",
+            "target_table": "identities",
+            "target_column": "id"
+        },
+        {
+            "source_table": "approvals",
+            "source_column": "approver_identity_id",
+            "target_schema": "iam",
+            "target_table": "identities",
+            "target_column": "id"
+        },
+        {
+            "source_table": "approvals",
+            "source_column": "request_id",
+            "target_schema": "iam",
+            "target_table": "access_requests",
+            "target_column": "id"
+        },
+        {
+            "source_table": "entitlements",
+            "source_column": "application_id",
+            "target_schema": "iam",
+            "target_table": "applications",
+            "target_column": "id"
+        },
+        {
+            "source_table": "identity_entitlements",
+            "source_column": "entitlement_id",
+            "target_schema": "iam",
+            "target_table": "entitlements",
+            "target_column": "id"
+        },
+        {
+            "source_table": "identity_entitlements",
+            "source_column": "identity_id",
+            "target_schema": "iam",
+            "target_table": "identities",
+            "target_column": "id"
+        },
+        {
+            "source_table": "identity_roles",
+            "source_column": "identity_id",
+            "target_schema": "iam",
+            "target_table": "identities",
+            "target_column": "id"
+        },
+        {
+            "source_table": "identity_roles",
+            "source_column": "role_id",
+            "target_schema": "iam",
+            "target_table": "roles",
+            "target_column": "id"
+        },
+        {
+            "source_table": "role_entitlements",
+            "source_column": "entitlement_id",
+            "target_schema": "iam",
+            "target_table": "entitlements",
+            "target_column": "id"
+        },
+        {
+            "source_table": "role_entitlements",
+            "source_column": "role_id",
+            "target_schema": "iam",
+            "target_table": "roles",
+            "target_column": "id"
+        }
+    ]
+}

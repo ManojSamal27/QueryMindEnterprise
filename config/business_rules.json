@@ -1,0 +1,97 @@
+
+[
+    {
+        "rule_id": "IAM_001",
+        "name": "Effective Access",
+        "keywords": [
+            "effective access",
+            "critical access",
+            "privileged access",
+            "high risk access",
+            "all permissions"
+        ],
+        "required_tables": [
+            "identities",
+            "identity_entitlements",
+            "identity_roles",
+            "roles",
+            "role_entitlements",
+            "entitlements"
+        ],
+        "instructions": [
+            "Consider both direct and role-based access.",
+            "Combine both access paths using UNION ALL.",
+            "Avoid duplicate effective entitlements when counting access.",
+            "For critical access, filter entitlement risk_level as CRITICAL."
+        ]
+    },
+    {
+        "rule_id": "IAM_002",
+        "name": "Direct Access",
+        "keywords": [
+            "direct access",
+            "direct entitlement",
+            "direct permissions"
+        ],
+        "required_tables": [
+            "identities",
+            "identity_entitlements",
+            "entitlements"
+        ],
+        "instructions": [
+            "Use directly assigned identity entitlements.",
+            "Do not include role-based access unless explicitly requested."
+        ]
+    },
+    {
+        "rule_id": "IAM_003",
+        "name": "Role Based Access",
+        "keywords": [
+            "role based access",
+            "inherited access",
+            "inherited permissions"
+        ],
+        "required_tables": [
+            "identities",
+            "identity_roles",
+            "roles",
+            "role_entitlements",
+            "entitlements"
+        ],
+        "instructions": [
+            "Retrieve entitlements inherited through assigned roles.",
+            "Do not include direct access unless explicitly requested."
+        ]
+    },
+    {
+        "rule_id": "IAM_004",
+        "name": "Pending Access Requests",
+        "keywords": [
+            "pending access request",
+            "pending access requests",
+            "pending requests"
+        ],
+        "required_tables": [
+            "access_requests"
+        ],
+        "instructions": [
+            "Filter access_requests.request_status as PENDING."
+        ]
+    },
+    {
+        "rule_id": "IAM_005",
+        "name": "Inactive Identities",
+        "keywords": [
+            "inactive employee",
+            "inactive employees",
+            "inactive users",
+            "inactive identities"
+        ],
+        "required_tables": [
+            "identities"
+        ],
+        "instructions": [
+            "Filter identities.status as INACTIVE."
+        ]
+    }
+]
